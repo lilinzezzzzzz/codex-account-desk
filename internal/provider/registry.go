@@ -8,7 +8,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 // Registry 保存 provider 实例并隔离单 provider 失败。

@@ -1,8 +1,8 @@
 package httpcontract
 
 import (
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 // ProviderResponse 是 provider 列表的 HTTP response。

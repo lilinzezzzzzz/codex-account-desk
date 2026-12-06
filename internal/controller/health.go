@@ -3,8 +3,8 @@ package controller
 import (
 	"net/http"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httpcontract"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httpcontract"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
 )
 
 // HealthController 处理健康检查相关请求。

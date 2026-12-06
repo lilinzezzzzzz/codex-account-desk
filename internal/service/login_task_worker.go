@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/loginrunner"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/loginrunner"
 )
 
 func (service *LoginTaskService) runTask(ctx context.Context, task LoginTask, taskDir string) {

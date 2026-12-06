@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/config"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/config"
 )
 
 func TestLoadFileUsesDefaultsWhenConfigIsMissing(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
 )
 
 func registerErrorHandlers(router chi.Router) {

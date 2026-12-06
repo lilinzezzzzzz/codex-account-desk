@@ -857,10 +857,10 @@ Provider 级 activate 互斥的 UI：只要同一 provider 任一账号存在 ac
 
 ```bash
 gofmt -w <edited-go-files>
-GOCACHE=/tmp/ai-coding-account-manager-go-build go test ./internal/config ./internal/infra/database ./internal/dao ./internal/service ./internal/router
-GOCACHE=/tmp/ai-coding-account-manager-go-build go test -race ./internal/service ./internal/app ./internal/router
-GOCACHE=/tmp/ai-coding-account-manager-go-build go test ./...
-GOCACHE=/tmp/ai-coding-account-manager-go-build go vet ./...
+GOCACHE=/tmp/codex-account-desk-go-build go test ./internal/config ./internal/infra/database ./internal/dao ./internal/service ./internal/router
+GOCACHE=/tmp/codex-account-desk-go-build go test -race ./internal/service ./internal/app ./internal/router
+GOCACHE=/tmp/codex-account-desk-go-build go test ./...
+GOCACHE=/tmp/codex-account-desk-go-build go vet ./...
 ./scripts/local.sh fake
 ```
 

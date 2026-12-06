@@ -7,10 +7,10 @@ adds more specific guidance. Prefer the nested file for work under its path.
 
 ## Project Structure
 
-This repository is a local AI coding account manager written in Go with a
-static frontend.
+Codex Account Desk is a local multi-account manager for Codex, written in Go
+with a static frontend.
 
-- `cmd/ai-coding-account-manager/`: process entry point.
+- `cmd/codex-account-desk/`: process entry point.
 - `internal/`: Go backend, service logic, persistence, provider integrations,
   middleware, contracts, and routing.
 - `frontend/`: static HTML/CSS/JavaScript frontend served without a build step.
@@ -23,8 +23,8 @@ static frontend.
 - `mise install`: install the pinned Go toolchain from `mise.toml`.
 - `go test ./...`: run the full Go test suite.
 - `go vet ./...`: run standard Go static checks.
-- `go run ./cmd/ai-coding-account-manager`: run the server directly.
-- `go run ./cmd/ai-coding-account-manager --config config/app.fake.json`: run
+- `go run ./cmd/codex-account-desk`: run the server directly.
+- `go run ./cmd/codex-account-desk --config config/app.fake.json`: run
   with the fake provider.
 - `./scripts/local.sh start|fake|stop|logs --follow`: build and manage the
   local app lifecycle.

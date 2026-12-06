@@ -5,7 +5,7 @@ import (
 	"errors"
 	"os"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 // ImportCurrentAccount 读取活动 CODEX_HOME 登录态，并把 auth.json 导入账号隔离目录。
@@ -87,7 +87,7 @@ func (providerImpl *Provider) RemoveAccountData(ctx context.Context, account ent
 }
 
 func createTemporaryCodexHome() (string, error) {
-	dir, err := os.MkdirTemp("", "ai-coding-account-manager-codex-home-*")
+	dir, err := os.MkdirTemp("", "codex-account-desk-codex-home-*")
 	if err != nil {
 		return "", entity.WrapAppErrorWithMessage(entity.ErrorCodeUnavailable, "创建 Codex 临时运行目录失败", err)
 	}

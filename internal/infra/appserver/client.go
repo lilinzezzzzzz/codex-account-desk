@@ -78,7 +78,7 @@ func Start(ctx context.Context, cfg Config) (*Client, error) {
 		}
 		cmd.Env = append(cmd.Env, "CODEX_HOME="+cfg.CodexHome)
 		if !hasEnvKey(cmd.Env, "CODEX_SQLITE_HOME") {
-			sqliteHome, err := os.MkdirTemp("", "ai-coding-account-manager-codex-sqlite-*")
+			sqliteHome, err := os.MkdirTemp("", "codex-account-desk-codex-sqlite-*")
 			if err != nil {
 				return nil, fmt.Errorf("create app-server sqlite home: %w", err)
 			}
@@ -272,8 +272,8 @@ func (client *Client) initialize(ctx context.Context) error {
 	var response initializeResponse
 	err := client.Call(ctx, "initialize", initializeParams{
 		ClientInfo: clientInfo{
-			Name:    "ai_coding_account_manager",
-			Title:   "AI Coding Account Manager",
+			Name:    "codex_account_desk",
+			Title:   "Codex Account Desk",
 			Version: "0.1.0",
 		},
 		Capabilities: initializeCapabilities{

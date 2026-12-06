@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/config"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/codexruntime"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/credentials"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/codex"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/fake"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/config"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/codexruntime"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/credentials"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/codex"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/fake"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 func registerProviders(ctx context.Context, providerRegistry *provider.Registry, cfg config.Config, runtimeResolver *codexruntime.Resolver) (*codex.Provider, error) {

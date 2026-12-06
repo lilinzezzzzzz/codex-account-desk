@@ -12,10 +12,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/config"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/router"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/config"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/router"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 func newHTTPServer(cfg config.Config, appServices services) (*http.Server, error) {

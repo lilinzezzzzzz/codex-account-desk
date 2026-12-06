@@ -50,4 +50,4 @@ existing pattern.
 - For backend behavior changes, run `go test ./...` when practical.
 - Run `go vet ./...` for non-trivial backend changes before handoff.
 - If the Go build cache is not writable, use:
-  `GOCACHE=/tmp/ai-coding-account-manager-go-build go test ./...`.
+  `GOCACHE=/tmp/codex-account-desk-go-build go test ./...`.

@@ -1,8 +1,9 @@
 services:
+  # Keep the service ID so existing Compose containers can be updated in place.
   ai-coding-account-manager:
     build:
       context: .
-    image: ai-coding-account-manager:local
+    image: codex-account-desk:local
     ports:
       - "127.0.0.1:43127:43127"
     environment:

@@ -1,14 +1,13 @@
-# AI Coding Account Manager
+# Codex Account Desk
 
-本项目是一个本地运行的 AI coding 工具多账号管理器。当前主要面向 OpenAI
-Codex 账号，提供浏览器管理页面，用于登录添加账号、导入凭据、查看额度、重置额度、
-刷新状态、切换活动账号和删除账号。
+Codex Account Desk 是本地运行的 Codex 多账号管理工具。打开浏览器即可登录或导入账号、
+查看和重置额度、管理续期日期，或切换当前使用的账号。
 
 服务默认只监听本机 loopback 地址，不设计为公网、局域网或多用户系统。SQLite 只保存
 账号元数据和 usage snapshot；Codex `auth.json` 保存在账号隔离凭据目录中，不写入
 数据库、浏览器持久化存储或 API 响应。
 
-![AI Coding Account Manager 管理页面截图](image.png)
+![Codex Account Desk 管理页面截图](image.png)
 
 > [!IMPORTANT]
 > 本项目面向本地单实例运行。一个应用实例应独占自己的 SQLite `state.db`、
@@ -62,12 +61,12 @@ node --test frontend/tests/*.test.mjs
 再在项目根目录执行一次 `nvm install`，安装 `.nvmrc` 指定的版本。
 
 将以下内容添加到 `~/.zshrc` 中，放在现有 nvm 和 mise 初始化之后。将 `project_dir`
-改为这台机器上仓库的实际绝对路径；示例使用 `$HOME/Developer/ai-coding-account-manager`。
-如果已经配置过此项目的自动切换钩子，无需重复添加。
+改为这台机器上仓库的实际绝对路径；示例使用 `$HOME/Developer/codex-account-desk`。
+如果已经配置过此项目的自动切换钩子，只需确认现有钩子中的目录指向当前路径。
 
 ```zsh
-_use_account_manager_node() {
-  local project_dir="$HOME/Developer/ai-coding-account-manager"
+_use_codex_account_desk_node() {
+  local project_dir="$HOME/Developer/codex-account-desk"
   [[ "$PWD" == "$project_dir" || "$PWD" == "$project_dir/"* ]] || return 0
   [[ -r "$project_dir/.nvmrc" ]] || return 0
   (( $+functions[nvm] )) || return 0
@@ -81,14 +80,14 @@ _use_account_manager_node() {
 }
 
 autoload -Uz add-zsh-hook
-add-zsh-hook chpwd _use_account_manager_node
-_use_account_manager_node
+add-zsh-hook chpwd _use_codex_account_desk_node
+_use_codex_account_desk_node
 ```
 
 重新打开终端，或执行 `source ~/.zshrc`，然后进入项目验证（路径同样需要替换）：
 
 ```zsh
-cd "$HOME/Developer/ai-coding-account-manager"
+cd "$HOME/Developer/codex-account-desk"
 cat .nvmrc
 node --version
 node -p process.execPath
@@ -150,13 +149,13 @@ nvm 的版本目录。进入项目子目录时也会触发切换；新终端直�
 也可以直接运行 Go server：
 
 ```bash
-go run ./cmd/ai-coding-account-manager
+go run ./cmd/codex-account-desk
 ```
 
 指定 fake 配置：
 
 ```bash
-go run ./cmd/ai-coding-account-manager --config config/app.fake.json
+go run ./cmd/codex-account-desk --config config/app.fake.json
 ```
 
 ## Docker 托管（可选）
@@ -167,6 +166,10 @@ Docker Compose。Docker 默认也只发布到宿主机 loopback 地址：
 ```bash
 docker compose up --build
 ```
+
+如果已用旧目录名启动过 Docker Compose，改目录后继续用原项目名运行
+`docker compose -p ai-coding-account-manager up --build`，即可复用原容器和数据卷。
+如果原来指定过 `-p`，继续使用原项目名。
 
 默认使用 named volume 保存 `/data` 和 `/codex`。如需复用宿主机 Codex 登录态，可以将
 `compose.yaml` 中的 `codex-home` volume 改为只限本机使用的 bind mount，例如
@@ -336,7 +339,7 @@ POST   /api/providers/{providerId}/login-tasks/{taskId}/cancel
 ## 项目结构
 
 ```text
-cmd/ai-coding-account-manager/  进程入口
+cmd/codex-account-desk/         进程入口
 frontend/static/                前端静态资源
 frontend/static/components/     原生 JS DOM 组件
 internal/app/                   配置加载、依赖装配、启动和关闭编排
@@ -364,7 +367,7 @@ go test ./...
 如果本机 Go build cache 目录不可写，可以临时指定 `GOCACHE`：
 
 ```bash
-GOCACHE=/tmp/ai-coding-account-manager-go-build go test ./...
+GOCACHE=/tmp/codex-account-desk-go-build go test ./...
 ```
 
 发布前建议补充：
@@ -373,7 +376,7 @@ GOCACHE=/tmp/ai-coding-account-manager-go-build go test ./...
 gofmt -l .
 go vet ./...
 go test -race ./...
-CGO_ENABLED=0 go build ./cmd/ai-coding-account-manager
+CGO_ENABLED=0 go build ./cmd/codex-account-desk
 docker compose config
 docker compose build
 ```

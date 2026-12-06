@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 const defaultAccountListLimit = 500

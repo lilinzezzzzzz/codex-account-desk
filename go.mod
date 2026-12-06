@@ -1,4 +1,4 @@
-module github.com/lilinzezzzzzz/ai-coding-account-manager
+module github.com/lilinzezzzzzz/codex-account-desk
 
 go 1.26.4
 

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 // AccountState 描述 fake provider 中的一个账号及其 usage 状态。

@@ -4,10 +4,10 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httpcontract"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httpcontract"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 // AccountController 处理账号核心 API。

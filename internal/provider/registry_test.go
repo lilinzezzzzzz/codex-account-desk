@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 func TestRegistryDescribeAllIsolatesProviderFailure(t *testing.T) {

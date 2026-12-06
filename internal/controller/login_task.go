@@ -4,9 +4,9 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httpcontract"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httpcontract"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 // LoginTaskController 处理 Codex 登录任务 API。

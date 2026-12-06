@@ -12,14 +12,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/credentials"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/codex"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/router"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/credentials"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/codex"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/router"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 func TestAccountAuthJSONExport(t *testing.T) {

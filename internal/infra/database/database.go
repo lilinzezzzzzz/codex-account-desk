@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/libtnb/sqlite"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/model"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/model"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 )

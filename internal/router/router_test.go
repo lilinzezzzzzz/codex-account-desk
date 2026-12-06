@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/router"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/router"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
 )
 
 func TestHealthEndpoint(t *testing.T) {
@@ -44,7 +44,7 @@ func TestRootEndpointNotFound(t *testing.T) {
 	if response.Code != http.StatusOK {
 		t.Fatalf("status = %d, want %d", response.Code, http.StatusOK)
 	}
-	if body := response.Body.String(); !strings.Contains(body, "AI Coding Account Manager") {
+	if body := response.Body.String(); !strings.Contains(body, "Codex Account Desk") {
 		t.Fatalf("body = %q, want frontend html", body)
 	}
 	assertSecurityHeaders(t, response.Result().Header)

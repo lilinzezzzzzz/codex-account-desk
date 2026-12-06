@@ -3,7 +3,7 @@ package security_test
 import (
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
 )
 
 func TestManagerWithWildcardBindAddrAllowsLoopbackHosts(t *testing.T) {

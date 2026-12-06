@@ -238,24 +238,17 @@ listener_pid_for_port() {
   printf '%s\n' "${pid}"
 }
 
-process_command_line() {
+process_executable() {
   local pid="$1"
-  local cmdline
 
   if [[ -r "/proc/${pid}/cmdline" ]]; then
-    tr '\0' ' ' <"/proc/${pid}/cmdline"
+    local executable
+    IFS= read -r -d '' executable <"/proc/${pid}/cmdline" || return 1
+    printf '%s\n' "${executable}"
     return 0
   fi
 
-  cmdline="$(ps -p "${pid}" -o command= 2>/dev/null || true)"
-  if [[ -n "${cmdline}" ]]; then
-    printf '%s\n' "${cmdline}"
-    return 0
-  fi
-
-  if command -v lsof >/dev/null 2>&1; then
-    lsof -p "${pid}" -Fn 2>/dev/null | tr '\n' ' ' || true
-  fi
+  ps -ww -p "${pid}" -o comm= 2>/dev/null
 }
 
 # Find an orphaned process listening on the given port.
@@ -268,9 +261,8 @@ find_orphan_pid() {
     return 1
   fi
 
-  local cmdline
-  cmdline="$(process_command_line "${pid}")"
-  if [[ "${cmdline}" == *"codex-account-desk"* || "${cmdline}" == *"ai-coding-account-manager"* ]]; then
+  local executable
+  if executable="$(process_executable "${pid}")" && [[ "${executable##*/}" == "${BIN_FILE##*/}" ]]; then
     printf '%s\n' "${pid}"
     return 0
   fi

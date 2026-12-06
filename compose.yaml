@@ -1,18 +1,17 @@
 name: codex-account-desk
 
 services:
-  # Keep the service ID so existing Compose containers can be updated in place.
-  ai-coding-account-manager:
+  codex-account-desk:
     build:
       context: .
     image: codex-account-desk:local
     ports:
       - "127.0.0.1:43127:43127"
     volumes:
-      - aicam-data:/data
+      - app-data:/data
       - codex-home:/codex
     restart: unless-stopped
 
 volumes:
-  aicam-data:
+  app-data:
   codex-home:

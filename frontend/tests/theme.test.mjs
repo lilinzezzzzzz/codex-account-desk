@@ -4,9 +4,10 @@ import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../static/theme.js", import.meta.url), "utf8");
+const storageKey = "codex-account-desk.theme";
 function page({ stored = null, dark = false, blocked = false } = {}) {
   const events = {};
-  const values = new Map(stored === null ? [] : [["account-manager.theme", stored]]);
+  const values = new Map(stored === null ? [] : [[storageKey, stored]]);
 
   const document = {
     documentElement: { dataset: {} },
@@ -45,10 +46,10 @@ test("manual themes persist, survive OS changes and reload, and can return to sy
   const p = page();
   p.select("dark"); assert.equal(p.theme(), "dark");
   p.system(true); p.system(false); assert.equal(p.theme(), "dark");
-  assert.equal(page({ stored: p.values.get("account-manager.theme") }).initial, "dark");
+  assert.equal(page({ stored: p.values.get(storageKey) }).initial, "dark");
   p.select("light"); p.system(true); assert.equal(p.theme(), "light");
   p.select("system"); assert.equal(p.theme(), "dark");
-  assert.equal(p.values.has("account-manager.theme"), false);
+  assert.equal(p.values.has(storageKey), false);
 });
 test("storage failures and invalid preferences do not prevent switching", () => {
   assert.equal(page({ stored: "invalid", dark: true }).initial, "dark");
@@ -59,7 +60,7 @@ test("storage failures and invalid preferences do not prevent switching", () => 
 test("other tabs synchronize preference updates and clearing", () => {
   const p = page({ dark: true });
   p.storage("unrelated", "light"); assert.equal(p.theme(), "dark");
-  p.storage("account-manager.theme", "light"); assert.equal(p.theme(), "light");
+  p.storage(storageKey, "light"); assert.equal(p.theme(), "light");
   assert.equal(p.preference(), "light");
   p.storage(null, null); assert.equal(p.theme(), "dark");
   assert.equal(p.preference(), "system");

@@ -1,6 +1,6 @@
 // Apply the preference before styles load to avoid a flash of the wrong theme.
 (() => {
-  const storageKey = "account-manager.theme";
+  const storageKey = "codex-account-desk.theme";
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const normalize = (value) => ["light", "dark"].includes(value) ? value : "system";
   let preference = "system";

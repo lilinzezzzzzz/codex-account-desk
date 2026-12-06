@@ -62,7 +62,6 @@ node --test frontend/tests/*.test.mjs
 
 将以下内容添加到 `~/.zshrc` 中，放在现有 nvm 和 mise 初始化之后。将 `project_dir`
 改为这台机器上仓库的实际绝对路径；示例使用 `$HOME/Developer/codex-account-desk`。
-如果已经配置过此项目的自动切换钩子，只需确认现有钩子中的目录指向当前路径。
 
 ```zsh
 _use_codex_account_desk_node() {
@@ -174,21 +173,11 @@ Docker Compose。Docker 默认也只发布到宿主机 loopback 地址：
 docker compose up --build
 ```
 
-Compose 默认项目名为 `codex-account-desk`。容器通过 [`config/app.docker.json`](config/app.docker.json)
-启动。`aicam-data` 卷保存 `/data` 下的 SQLite、登录任务和隔离凭据，`codex-home` 卷保存
+Compose 默认项目名和服务名均为 `codex-account-desk`。容器通过 [`config/app.docker.json`](config/app.docker.json)
+启动。`app-data` 卷保存 `/data` 下的 SQLite、登录任务和隔离凭据，`codex-home` 卷保存
 `/codex` 下的活动 Codex 凭据。
 如需复用宿主机 Codex 登录态，可以将 `codex-home` 改为只限本机使用的 bind mount，例如
 `~/.codex:/codex`。
-
-升级现有部署时，先用 `docker compose ls -a` 确认原项目名。旧镜像设置的 `BIND_ADDR` 和 `DATA_DIR`
-类环境变量已不被应用读取，SQLite 和隔离凭据可能仍在旧容器的 `/app/.data` 和 `/app/.credentials`。
-如果这两个目录里已有数据，先停旧容器，并在重建前将两个目录的内容分别迁移到 `aicam-data`
-卷的根目录和 `.credentials` 子目录，确保容器用户 `app` 可读写。复制时应将凭据保存在受限的
-本机目录，并避免覆盖卷中已有的数据。
-
-使用 `docker compose -p <原项目名> up --build` 升级可沿用现有服务和数据卷。如果原项目名来自
-旧目录，使用 `-p ai-coding-account-manager`。服务标识和数据卷键继续沿用旧值，以便 Compose
-识别已有资源。
 
 Compose 同样只支持单副本运行；不要对当前服务执行多副本扩容，也不要让多个容器共享
 同一份 SQLite `/data/state.db` 和 Codex 凭据目录。
@@ -211,7 +200,6 @@ Compose 同样只支持单副本运行；不要对当前服务执行多副本扩
 
 运行配置来自 JSON 文件。`CODEX_HOME` 作为外部工具约定，在 JSON 未设置 `codexHome` 时使用。
 日志文件可通过 `CODEX_ACCOUNT_DESK_LOG_FILE` 指定，后台启动脚本会自动设置。
-旧变量 `AI_CODING_ACCOUNT_MANAGER_LOG_FILE` 仍可作为兼容回退。
 
 Codex runtime 按以下顺序发现，候选校验失败后继续尝试下一个：
 

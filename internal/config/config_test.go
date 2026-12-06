@@ -124,6 +124,23 @@ func TestLoadFileAllowsWildcardBindAddr(t *testing.T) {
 	}
 }
 
+func TestLoadDockerConfigUsesMountedDataPaths(t *testing.T) {
+	configFile := filepath.Join(projectRootForTest(t), "config", "app.docker.json")
+	cfg, err := config.LoadFile(configFile)
+	if err != nil {
+		t.Fatalf("LoadFile() error = %v", err)
+	}
+	if cfg.BindAddr != "0.0.0.0:43127" {
+		t.Errorf("BindAddr = %q, want container listener", cfg.BindAddr)
+	}
+	if cfg.DataDir != "/data" {
+		t.Errorf("DataDir = %q, want /data", cfg.DataDir)
+	}
+	if cfg.CredentialsDir != "/data/.credentials" {
+		t.Errorf("CredentialsDir = %q, want /data/.credentials", cfg.CredentialsDir)
+	}
+}
+
 func TestLoadFileRejectsNonLocalBindAddr(t *testing.T) {
 	configFile := filepath.Join(t.TempDir(), "app.json")
 	if err := os.WriteFile(configFile, []byte(`{"bindAddr":"192.168.1.10:43127"}`), 0o600); err != nil {

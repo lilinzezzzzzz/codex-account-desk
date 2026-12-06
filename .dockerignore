@@ -6,6 +6,11 @@
 dist
 tmp
 data
+.data
+.data-fake
+.credentials
+.credentials-fake
+config/app.json
 *.db
 *.db-shm
 *.db-wal

@@ -102,6 +102,13 @@ nvm 的版本目录。进入项目子目录时也会触发切换；新终端直�
 
 ## 快速开始
 
+从 GitHub 获取代码并进入项目目录：
+
+```bash
+git clone https://github.com/lilinzezzzzzz/codex-account-desk.git
+cd codex-account-desk
+```
+
 默认监听地址是 `127.0.0.1:43127`。
 
 使用统一脚本启动本地完整应用：
@@ -167,13 +174,21 @@ Docker Compose。Docker 默认也只发布到宿主机 loopback 地址：
 docker compose up --build
 ```
 
-如果已用旧目录名启动过 Docker Compose，改目录后继续用原项目名运行
-`docker compose -p ai-coding-account-manager up --build`，即可复用原容器和数据卷。
-如果原来指定过 `-p`，继续使用原项目名。
-
-默认使用 named volume 保存 `/data` 和 `/codex`。如需复用宿主机 Codex 登录态，可以将
-`compose.yaml` 中的 `codex-home` volume 改为只限本机使用的 bind mount，例如
+Compose 默认项目名为 `codex-account-desk`。容器通过 [`config/app.docker.json`](config/app.docker.json)
+启动。`aicam-data` 卷保存 `/data` 下的 SQLite、登录任务和隔离凭据，`codex-home` 卷保存
+`/codex` 下的活动 Codex 凭据。
+如需复用宿主机 Codex 登录态，可以将 `codex-home` 改为只限本机使用的 bind mount，例如
 `~/.codex:/codex`。
+
+升级现有部署时，先用 `docker compose ls -a` 确认原项目名。旧镜像设置的 `BIND_ADDR` 和 `DATA_DIR`
+类环境变量已不被应用读取，SQLite 和隔离凭据可能仍在旧容器的 `/app/.data` 和 `/app/.credentials`。
+如果这两个目录里已有数据，先停旧容器，并在重建前将两个目录的内容分别迁移到 `aicam-data`
+卷的根目录和 `.credentials` 子目录，确保容器用户 `app` 可读写。复制时应将凭据保存在受限的
+本机目录，并避免覆盖卷中已有的数据。
+
+使用 `docker compose -p <原项目名> up --build` 升级可沿用现有服务和数据卷。如果原项目名来自
+旧目录，使用 `-p ai-coding-account-manager`。服务标识和数据卷键继续沿用旧值，以便 Compose
+识别已有资源。
 
 Compose 同样只支持单副本运行；不要对当前服务执行多副本扩容，也不要让多个容器共享
 同一份 SQLite `/data/state.db` 和 Codex 凭据目录。
@@ -194,8 +209,9 @@ Compose 同样只支持单副本运行；不要对当前服务执行多副本扩
 | `codexHome` | `CODEX_HOME` 或 `~/.codex` | 活动 Codex 凭据目录；配置文件优先于 `CODEX_HOME` |
 | `providerMode` | 空 | 设为 `fake` 时使用 fake provider |
 
-除 `CODEX_HOME` 作为外部工具约定的 fallback 外，项目不再使用
-`AI_CODING_ACCOUNT_MANAGER_*` 环境变量作为正式配置入口。
+运行配置来自 JSON 文件。`CODEX_HOME` 作为外部工具约定，在 JSON 未设置 `codexHome` 时使用。
+日志文件可通过 `CODEX_ACCOUNT_DESK_LOG_FILE` 指定，后台启动脚本会自动设置。
+旧变量 `AI_CODING_ACCOUNT_MANAGER_LOG_FILE` 仍可作为兼容回退。
 
 Codex runtime 按以下顺序发现，候选校验失败后继续尝试下一个：
 

@@ -1,0 +1,5 @@
+{
+  "bindAddr": "0.0.0.0:43127",
+  "dataDir": "/data",
+  "credentialsDir": "/data/.credentials"
+}

@@ -21,7 +21,7 @@ func TestClientCallCorrelatesResponsesAndIgnoresNotifications(t *testing.T) {
 	defer cancel()
 	client, err := Start(ctx, Config{
 		Bin: executable,
-		Env: []string{"AICAM_FAKE_APPSERVER=1"},
+		Env: []string{"CODEX_ACCOUNT_DESK_FAKE_APPSERVER=1"},
 	})
 	if err != nil {
 		t.Fatalf("start client: %v", err)
@@ -53,7 +53,7 @@ func TestClientReturnsRPCError(t *testing.T) {
 	defer cancel()
 	client, err := Start(ctx, Config{
 		Bin: executable,
-		Env: []string{"AICAM_FAKE_APPSERVER=1"},
+		Env: []string{"CODEX_ACCOUNT_DESK_FAKE_APPSERVER=1"},
 	})
 	if err != nil {
 		t.Fatalf("start client: %v", err)
@@ -78,7 +78,7 @@ func TestClientExtractsUpstreamErrorFromRPCError(t *testing.T) {
 	defer cancel()
 	client, err := Start(ctx, Config{
 		Bin: executable,
-		Env: []string{"AICAM_FAKE_APPSERVER=1"},
+		Env: []string{"CODEX_ACCOUNT_DESK_FAKE_APPSERVER=1"},
 	})
 	if err != nil {
 		t.Fatalf("start client: %v", err)
@@ -136,7 +136,7 @@ func TestStartUsesTemporarySQLiteHomeForCodexHome(t *testing.T) {
 	client, err := Start(ctx, Config{
 		Bin:       executable,
 		CodexHome: codexHome,
-		Env:       []string{"AICAM_FAKE_APPSERVER=1"},
+		Env:       []string{"CODEX_ACCOUNT_DESK_FAKE_APPSERVER=1"},
 	})
 	if err != nil {
 		t.Fatalf("start client: %v", err)
@@ -175,7 +175,7 @@ func TestStartIncludesStderrWhenInitializationFails(t *testing.T) {
 	defer cancel()
 	_, err = Start(ctx, Config{
 		Bin: executable,
-		Env: []string{"AICAM_FAKE_APPSERVER=stderr-exit"},
+		Env: []string{"CODEX_ACCOUNT_DESK_FAKE_APPSERVER=stderr-exit"},
 	})
 	if err == nil {
 		t.Fatal("Start() succeeded, want initialization error")
@@ -197,7 +197,7 @@ func envMap(env []string) map[string]string {
 }
 
 func TestMain(m *testing.M) {
-	if mode := os.Getenv("AICAM_FAKE_APPSERVER"); mode != "" {
+	if mode := os.Getenv("CODEX_ACCOUNT_DESK_FAKE_APPSERVER"); mode != "" {
 		runFakeAppServer(mode)
 		return
 	}

@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/middleware"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/middleware"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 // Config 保存 router 构造参数。

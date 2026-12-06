@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 // HandlerFunc 是返回业务错误的 HTTP API handler。

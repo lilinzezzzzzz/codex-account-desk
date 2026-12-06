@@ -3,7 +3,7 @@ package entity_test
 import (
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 func TestStorageIDForAccountUsesAccountID(t *testing.T) {

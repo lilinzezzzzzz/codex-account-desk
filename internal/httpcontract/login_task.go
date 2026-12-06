@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/loginrunner"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/loginrunner"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 // CreateLoginTaskRequest 是创建 Codex 登录任务的 HTTP request。

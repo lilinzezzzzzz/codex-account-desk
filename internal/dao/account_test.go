@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
 )
 
 func TestAccountDAOCreateGetAndDuplicateMapping(t *testing.T) {

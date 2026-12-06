@@ -3,7 +3,7 @@ package provider
 import (
 	"context"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 // Provider 定义 provider-neutral 的账号 usage 和激活能力。

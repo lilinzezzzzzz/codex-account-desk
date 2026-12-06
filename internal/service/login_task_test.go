@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/codexruntime"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/loginrunner"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/codexruntime"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/loginrunner"
 )
 
 func TestLoginTaskCleansUpWhenAccountIsMissing(t *testing.T) {

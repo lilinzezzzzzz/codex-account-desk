@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 // AccountActivationCoordinator 串行化活动账号状态与活动 CODEX_HOME 凭据的更新。

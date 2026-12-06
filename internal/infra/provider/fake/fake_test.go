@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/fake"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/fake"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 func TestFakeProviderRefreshesConfiguredUsageStates(t *testing.T) {

@@ -5,14 +5,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/config"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/codexruntime"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/loginrunner"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/codex"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/config"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/codexruntime"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/loginrunner"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/codex"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 func buildServices(ctx context.Context, cfg config.Config, appDB *database.DB) (services, error) {

@@ -2,10 +2,10 @@ package router
 
 import (
 	"github.com/go-chi/chi/v5"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/controller"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/middleware"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/controller"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/middleware"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
 )
 
 func registerAPIRoutes(router chi.Router, cfg Config) {

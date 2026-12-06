@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/app"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/app"
 )
 
 func main() {

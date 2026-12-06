@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 // RefreshAccount 使用账号隔离 CODEX_HOME 刷新 usage。

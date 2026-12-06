@@ -14,7 +14,7 @@ import (
 const (
 	traceIDFieldName = "trace_id"
 	logTimeLayout    = "2006-01-02T15:04:05.000Z07:00"
-	modulePathPrefix = "github.com/lilinzezzzzzz/ai-coding-account-manager/"
+	modulePathPrefix = "github.com/lilinzezzzzzz/codex-account-desk/"
 )
 
 // LineHandler 将 slog 记录输出为易读单行日志，并避免在日志正文中输出参数名。

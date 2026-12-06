@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/middleware"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/security"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/middleware"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/security"
 )
 
 func TestMutationBoundaryAllowsSameOriginJSONRequest(t *testing.T) {

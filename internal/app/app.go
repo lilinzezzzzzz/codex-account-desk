@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/service"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/service"
 )
 
 type services struct {

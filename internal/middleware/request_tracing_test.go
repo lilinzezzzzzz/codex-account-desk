@@ -5,8 +5,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/middleware"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/tracing"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/middleware"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/tracing"
 )
 
 func TestTraceRequestPreservesValidClientTraceID(t *testing.T) {

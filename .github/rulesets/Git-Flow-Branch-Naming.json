@@ -2,7 +2,7 @@
   "name": "Protect main and dev",
   "target": "branch",
   "source_type": "Repository",
-  "source": "lilinzezzzzzz/ai-coding-account-manager",
+  "source": "lilinzezzzzzz/codex-account-desk",
   "enforcement": "active",
   "conditions": {
     "ref_name": {

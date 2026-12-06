@@ -4,11 +4,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 
-APP_NAME="AI Coding Account Manager"
+APP_NAME="Codex Account Desk"
 RUN_DIR="${REPO_ROOT}/.run"
 LOG_DIR="${REPO_ROOT}/logs"
 PID_FILE="${RUN_DIR}/server.pid"
-BIN_FILE="${RUN_DIR}/ai-coding-account-manager"
+BIN_FILE="${RUN_DIR}/codex-account-desk"
 LOG_FILE="${LOG_DIR}/server.log"
 DEFAULT_CONFIG_FILE="${REPO_ROOT}/config/app.json"
 FAKE_CONFIG_FILE="${REPO_ROOT}/config/app.fake.json"
@@ -84,7 +84,7 @@ build_binary() {
   cd "${REPO_ROOT}"
   log_step "Building ${APP_NAME}"
   log_kv "output" "${BIN_FILE}"
-  go build -trimpath -o "${BIN_FILE}" ./cmd/ai-coding-account-manager
+  go build -trimpath -o "${BIN_FILE}" ./cmd/codex-account-desk
 }
 
 config_bind_addr() {
@@ -270,7 +270,7 @@ find_orphan_pid() {
 
   local cmdline
   cmdline="$(process_command_line "${pid}")"
-  if [[ "${cmdline}" == *"ai-coding-account-manager"* ]]; then
+  if [[ "${cmdline}" == *"codex-account-desk"* || "${cmdline}" == *"ai-coding-account-manager"* ]]; then
     printf '%s\n' "${pid}"
     return 0
   fi
@@ -407,7 +407,7 @@ start_background() {
   log_kv "pid file" "${PID_FILE}"
 
   cd "${REPO_ROOT}"
-  AI_CODING_ACCOUNT_MANAGER_LOG_FILE="${LOG_FILE}" "${BIN_FILE}" --config "${config_file}" >>"${LOG_FILE}" 2>&1 &
+  CODEX_ACCOUNT_DESK_LOG_FILE="${LOG_FILE}" "${BIN_FILE}" --config "${config_file}" >>"${LOG_FILE}" 2>&1 &
   pid="$!"
   echo "${pid}" >"${PID_FILE}"
 

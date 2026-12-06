@@ -5,11 +5,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/dao"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/provider/fake"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/provider"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/dao"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/provider/fake"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/provider"
 )
 
 func TestDeleteAccountRejectsConcurrentCredentialUpdates(t *testing.T) {

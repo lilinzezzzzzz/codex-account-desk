@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/httptransport"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/httptransport"
 )
 
 func registerFrontendRoutes(router chi.Router) {

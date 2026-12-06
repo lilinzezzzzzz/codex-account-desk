@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/tracing"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/tracing"
 )
 
 // TraceRequest 为每个 HTTP 请求建立 Trace ID，并在响应 header 中返回。

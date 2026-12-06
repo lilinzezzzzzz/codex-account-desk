@@ -7,7 +7,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/entity"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/entity"
 )
 
 // DecodeStrictJSON 严格解析 JSON 请求体，拒绝未知字段、空 body 和多个 JSON 值。

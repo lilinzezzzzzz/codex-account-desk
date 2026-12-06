@@ -10,13 +10,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/config"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/database"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/infra/logging"
-	"github.com/lilinzezzzzzz/ai-coding-account-manager/internal/tracing"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/config"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/database"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/infra/logging"
+	"github.com/lilinzezzzzzz/codex-account-desk/internal/tracing"
 )
 
-const logFileEnv = "AI_CODING_ACCOUNT_MANAGER_LOG_FILE"
+const (
+	logFileEnv       = "CODEX_ACCOUNT_DESK_LOG_FILE"
+	legacyLogFileEnv = "AI_CODING_ACCOUNT_MANAGER_LOG_FILE"
+)
 
 func setupLogger() (*slog.Logger, io.Closer, error) {
 	// 进程入口先建立默认 logger，后续启动失败也能输出结构化错误。
@@ -24,6 +27,9 @@ func setupLogger() (*slog.Logger, io.Closer, error) {
 	slog.SetDefault(fallbackLogger)
 
 	logFile := strings.TrimSpace(os.Getenv(logFileEnv))
+	if logFile == "" {
+		logFile = strings.TrimSpace(os.Getenv(legacyLogFileEnv))
+	}
 	if logFile == "" {
 		return fallbackLogger, nil, nil
 	}
@@ -43,7 +49,7 @@ func newLogger(output io.Writer) *slog.Logger {
 }
 
 func loadConfig(args []string) (config.Config, error) {
-	flags := flag.NewFlagSet("ai-coding-account-manager", flag.ContinueOnError)
+	flags := flag.NewFlagSet("codex-account-desk", flag.ContinueOnError)
 	configFile := flags.String("config", "", "配置文件路径")
 	if err := flags.Parse(args); err != nil {
 		return config.Config{}, err

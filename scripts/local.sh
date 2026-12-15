@@ -141,9 +141,16 @@ service_url() {
 }
 
 check_remote_updates() {
+  local branch_ref
+  local upstream_info
   local upstream
   local remote
+  local remote_ref
+  local remote_tip
   local behind_count
+
+  # Keep commit lookups read-only in partial clones too.
+  local -x GIT_NO_LAZY_FETCH=1
 
   REMOTE_UPDATE_NOTICE=""
   log_step "Checking remote updates"
@@ -151,28 +158,42 @@ check_remote_updates() {
     log_warn "  status: skipped (not a git repository)"
     return 0
   fi
-  if ! upstream="$(git -C "${REPO_ROOT}" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null)"; then
+  if ! branch_ref="$(git -C "${REPO_ROOT}" symbolic-ref --quiet HEAD 2>/dev/null)"; then
+    log_warn "  status: skipped (no upstream configured)"
+    return 0
+  fi
+  if ! upstream_info="$(git -C "${REPO_ROOT}" for-each-ref \
+    --format='%(upstream:short)%09%(upstream:remotename)%09%(upstream:remoteref)' "${branch_ref}" 2>/dev/null)"; then
+    log_warn "  status: skipped (could not resolve upstream)"
+    return 0
+  fi
+  IFS=$'\t' read -r upstream remote remote_ref <<<"${upstream_info}"
+  if [[ -z "${upstream}" || -z "${remote}" || -z "${remote_ref}" ]]; then
     log_warn "  status: skipped (no upstream configured)"
     return 0
   fi
 
-  remote="${upstream%%/*}"
-  if [[ -z "${remote}" || "${remote}" == "${upstream}" ]]; then
-    log_warn "  status: skipped (invalid upstream: ${upstream})"
-    return 0
-  fi
-
   log_kv "upstream" "${upstream}"
-  if ! git -C "${REPO_ROOT}" fetch --quiet "${remote}" 2>/dev/null; then
-    set_remote_check_failed_notice "${upstream}"
+  if ! remote_tip="$(GIT_TERMINAL_PROMPT=0 git -C "${REPO_ROOT}" ls-remote --refs -- "${remote}" "${remote_ref}" 2>/dev/null |
+    awk -v ref="${remote_ref}" '$2 == ref { print $1 }')"; then
+    set_remote_check_failed_notice "${upstream}" "could not query remote"
     return 0
   fi
-  if ! behind_count="$(git -C "${REPO_ROOT}" rev-list --count "HEAD..${upstream}" 2>/dev/null)"; then
-    set_remote_check_failed_notice "${upstream}"
+  if [[ -z "${remote_tip}" ]]; then
+    set_remote_check_failed_notice "${upstream}" "upstream ref not found on remote"
+    return 0
+  fi
+  if ! git -C "${REPO_ROOT}" cat-file -e "${remote_tip}^{commit}" 2>/dev/null; then
+    log_warn "  status: remote has commits not available locally"
+    REMOTE_UPDATE_NOTICE="远程 ${upstream} 有本地尚未获取的提交，服务已使用本地代码启动。可执行：git pull --ff-only"
+    return 0
+  fi
+  if ! behind_count="$(git -C "${REPO_ROOT}" rev-list --count "HEAD..${remote_tip}" 2>/dev/null)"; then
+    set_remote_check_failed_notice "${upstream}" "could not compare commit history"
     return 0
   fi
 
-  if [[ "${behind_count}" =~ ^[0-9]+$ && "${behind_count}" -gt 0 ]]; then
+  if [[ "${behind_count}" -gt 0 ]]; then
     log_warn "  status: remote has ${behind_count} new commit(s)"
     REMOTE_UPDATE_NOTICE="远程 ${upstream} 有 ${behind_count} 个新提交，服务已使用本地代码启动。可执行：git pull --ff-only"
     return 0
@@ -183,7 +204,8 @@ check_remote_updates() {
 
 set_remote_check_failed_notice() {
   local upstream="$1"
-  log_warn "  status: remote check failed"
+  local reason="$2"
+  log_warn "  status: remote check failed (${reason})"
   REMOTE_UPDATE_NOTICE="未能确认远程更新（${upstream}），服务已使用本地代码启动。"
 }
 
